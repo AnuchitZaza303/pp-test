@@ -1,45 +1,533 @@
-#root {
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 2rem;
-	text-align: center;
+.welcome-stage {
+	--glow-1: #2563eb;
+	--glow-2: #0ea5e9;
+	--glow-3: #38bdf8;
+	--glow-4: #cbd5e1;
+	position: relative;
+	min-height: 100vh;
+	background-color: #05070c;
+	background-image:
+		radial-gradient(circle at 22% 24%, color-mix(in oklch, var(--glow-1) 24%, transparent), transparent 46%),
+		radial-gradient(circle at 78% 72%, color-mix(in oklch, var(--glow-2) 20%, transparent), transparent 48%),
+		linear-gradient(135deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+		linear-gradient(225deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+		linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+		linear-gradient(315deg, rgba(255, 255, 255, 0.025) 25%, #05070c 25%);
+	background-position: 0 0, 0 0, 12px 0, 12px 0, 0 0, 0 0;
+	background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 24px 24px, 24px 24px;
+	cursor: crosshair;
+	user-select: none;
+	overflow: hidden;
+	perspective: 1200px;
+	transition: background 0.7s ease;
 }
 
-.logo {
-	height: 6em;
-	padding: 1.5em;
-	will-change: filter;
-	transition: filter 300ms;
-}
-.logo:hover {
-	filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-	filter: drop-shadow(0 0 2em #61dafbaa);
-}
-.logo.cloudflare:hover {
-	filter: drop-shadow(0 0 2em #f6821faa);
+/* Crimson Ignition */
+.welcome-stage[data-prism="1"] {
+	--glow-1: #dc2626;
+	--glow-2: #f97316;
+	--glow-3: #f59e0b;
+	--glow-4: #e2e8f0;
 }
 
-@keyframes logo-spin {
-	from {
-		transform: rotate(0deg);
+/* Championship Gold & Obsidian */
+.welcome-stage[data-prism="2"] {
+	--glow-1: #ca8a04;
+	--glow-2: #f59e0b;
+	--glow-3: #fde047;
+	--glow-4: #94a3b8;
+}
+
+/* Tactical Night-Ops Emerald */
+.welcome-stage[data-prism="3"] {
+	--glow-1: #059669;
+	--glow-2: #10b981;
+	--glow-3: #22d3ee;
+	--glow-4: #cbd5e1;
+}
+
+/* Interactive Canvas */
+.fx-canvas {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 1;
+}
+
+/* Tactical Cursor Spotlight */
+.cursor-spotlight {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	background: radial-gradient(
+		380px circle at var(--mx, 50%) var(--my, 50%),
+		color-mix(in oklch, var(--glow-2) 16%, transparent),
+		color-mix(in oklch, var(--glow-1) 8%, transparent) 44%,
+		transparent 70%
+	);
+}
+
+/* 3D Perspective Cyber Horizon Grid */
+.horizon-grid-wrap {
+	position: absolute;
+	inset: auto -20% -18% -20%;
+	height: 55vh;
+	pointer-events: none;
+	perspective: 440px;
+	z-index: 0;
+	overflow: hidden;
+	mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 18%, transparent 94%);
+}
+
+.horizon-grid {
+	width: 100%;
+	height: 200%;
+	background-image:
+		linear-gradient(to right, color-mix(in oklch, var(--glow-2) 32%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in oklch, var(--glow-1) 32%, transparent) 1px, transparent 1px);
+	background-size: 56px 56px;
+	transform: rotateX(70deg);
+	transform-origin: center top;
+	animation: gridScroll 2.6s linear infinite;
+}
+
+@keyframes gridScroll {
+	0% {
+		background-position: 0 0;
 	}
+	100% {
+		background-position: 0 56px;
+	}
+}
+
+/* Deep Ambient Spotlights */
+.stage-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(95px);
+	opacity: 0.34;
+	pointer-events: none;
+	z-index: 0;
+	animation: orbDrift 11s ease-in-out infinite alternate;
+}
+
+.stage-orb-1 {
+	width: 480px;
+	height: 480px;
+	top: -150px;
+	left: -100px;
+	background: var(--glow-1);
+}
+
+.stage-orb-2 {
+	width: 500px;
+	height: 500px;
+	bottom: -160px;
+	right: -120px;
+	background: var(--glow-2);
+	animation-delay: -4s;
+}
+
+.stage-orb-3 {
+	width: 340px;
+	height: 340px;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	background: var(--glow-3);
+	opacity: 0.18;
+}
+
+@keyframes orbDrift {
+	0% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+	100% {
+		transform: translate3d(28px, -22px, 0) scale(1.1);
+	}
+}
+
+/* Radar Sweeper Beam */
+.radar-sweep {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: max(115vw, 115vh);
+	height: max(115vw, 115vh);
+	transform: translate(-50%, -50%);
+	background: conic-gradient(
+		from 0deg,
+		color-mix(in oklch, var(--glow-2) 14%, transparent) 0deg,
+		color-mix(in oklch, var(--glow-1) 6%, transparent) 28deg,
+		transparent 65deg,
+		transparent 180deg,
+		color-mix(in oklch, var(--glow-2) 10%, transparent) 180deg,
+		transparent 230deg
+	);
+	mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.85) 8%, transparent 62%);
+	pointer-events: none;
+	z-index: 1;
+	animation: spinSlow 10s linear infinite;
+}
+
+/* Tactical HUD Corner Brackets */
+.hud-frame {
+	position: relative;
+	z-index: 4;
+	padding: 3rem 2.25rem;
+	transform-style: preserve-3d;
+	transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-corner {
+	position: absolute;
+	width: 34px;
+	height: 34px;
+	border-color: var(--glow-2);
+	border-style: solid;
+	opacity: 0.75;
+	filter: drop-shadow(0 0 10px var(--glow-2));
+	pointer-events: none;
+	transition: transform 0.3s ease, border-color 0.4s ease;
+}
+
+.hud-tl { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.hud-tr { top: 0; right: 0; border-width: 3px 3px 0 0; }
+.hud-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; }
+.hud-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+/* 3D Turbine / Tactical Gyroscope Rings */
+.gyro-rings {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: min(86vw, 720px);
+	height: min(86vw, 720px);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	z-index: 2;
+	transform-style: preserve-3d;
+}
+
+.orbit-ring {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 1.5px dashed color-mix(in oklch, var(--glow-2) 45%, transparent);
+	box-shadow: 0 0 26px -10px color-mix(in oklch, var(--glow-1) 60%, transparent);
+}
+
+.orbit-ring-1 {
+	animation: orbitSpin1 14s linear infinite;
+}
+
+.orbit-ring-2 {
+	inset: 46px;
+	border-style: solid;
+	border-color: transparent;
+	background:
+		linear-gradient(#0000, #0000) padding-box,
+		linear-gradient(90deg, var(--glow-1), transparent 35%, var(--glow-2), transparent 75%, var(--glow-3)) border-box;
+	animation: orbitSpin2 11s linear infinite reverse;
+}
+
+.orbit-ring-3 {
+	inset: 96px;
+	border-style: dotted;
+	border-color: color-mix(in oklch, var(--glow-4) 38%, transparent);
+	animation: orbitSpin3 18s linear infinite;
+}
+
+.orbit-sat {
+	position: absolute;
+	top: -12px;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 1.25rem;
+	filter: drop-shadow(0 0 12px currentColor);
+}
+
+@keyframes orbitSpin1 {
+	0% { transform: rotateX(72deg) rotateY(-14deg) rotateZ(0deg); }
+	100% { transform: rotateX(72deg) rotateY(-14deg) rotateZ(360deg); }
+}
+
+@keyframes orbitSpin2 {
+	0% { transform: rotateX(64deg) rotateY(24deg) rotateZ(0deg); }
+	100% { transform: rotateX(64deg) rotateY(24deg) rotateZ(360deg); }
+}
+
+@keyframes orbitSpin3 {
+	0% { transform: rotateX(78deg) rotateY(4deg) rotateZ(0deg); }
+	100% { transform: rotateX(78deg) rotateY(4deg) rotateZ(360deg); }
+}
+
+@keyframes spinSlow {
+	to {
+		transform: translate(-50%, -50%) rotate(360deg);
+	}
+}
+
+/* Ambient Masculine Tech / Power Icons */
+.ambient-icon {
+	position: absolute;
+	pointer-events: none;
+	z-index: 2;
+	opacity: 0.65;
+	filter: drop-shadow(0 0 14px currentColor);
+	animation: floatIcon 5.5s ease-in-out infinite;
+}
+
+.ambient-icon-1 { top: 14%; left: 11%; color: var(--glow-2); font-size: 2rem; }
+.ambient-icon-2 { top: 17%; right: 12%; color: var(--glow-3); font-size: 2.1rem; animation-delay: -1.5s; }
+.ambient-icon-3 { bottom: 18%; left: 13%; color: var(--glow-1); font-size: 1.95rem; animation-delay: -2.9s; }
+.ambient-icon-4 { bottom: 15%; right: 13%; color: var(--glow-4); font-size: 2rem; animation-delay: -4.2s; }
+.ambient-icon-5 { top: 49%; left: 6%; color: var(--glow-4); font-size: 1.6rem; animation-delay: -2.1s; }
+.ambient-icon-6 { top: 47%; right: 7%; color: var(--glow-2); font-size: 1.65rem; animation-delay: -3.6s; }
+
+@keyframes floatIcon {
+	0%,
+	100% {
+		transform: translateY(0) scale(1);
+	}
+	50% {
+		transform: translateY(-14px) scale(1.1);
+	}
+}
+
+/* Prefix Thai Text */
+.welcome-prefix {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.9rem;
+	font-size: clamp(1.5rem, 3.6vw, 2.75rem);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.prefix-shimmer {
+	background: linear-gradient(
+		105deg,
+		#94a3b8 15%,
+		#ffffff 45%,
+		var(--glow-2) 50%,
+		#ffffff 55%,
+		#94a3b8 85%
+	);
+	background-size: 240% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	text-shadow: 0 0 24px color-mix(in oklch, var(--glow-2) 38%, transparent);
+	animation: prismFlow 3.8s linear infinite;
+}
+
+.prefix-icon-gear {
+	animation: gearSpin 6s linear infinite;
+	filter: drop-shadow(0 0 12px currentColor);
+}
+
+@keyframes gearSpin {
 	to {
 		transform: rotate(360deg);
 	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	a:nth-of-type(2) .logo {
-		animation: logo-spin infinite 20s linear;
+/* Heavy Chrome + Electric Neon Main Title */
+.brand-title {
+	position: relative;
+	font-size: clamp(3.1rem, 9.5vw, 7.2rem);
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: 0.01em;
+	margin-top: 0.45rem;
+	filter:
+		drop-shadow(0 3px 0 #02040a)
+		drop-shadow(0 12px 28px color-mix(in oklch, var(--glow-1) 60%, transparent))
+		drop-shadow(0 0 48px color-mix(in oklch, var(--glow-2) 35%, transparent));
+}
+
+.brand-word {
+	display: inline-flex;
+	flex-wrap: nowrap;
+}
+
+.brand-char {
+	display: inline-block;
+	background: linear-gradient(
+		135deg,
+		#f8fafc 0%,
+		var(--glow-4) 22%,
+		var(--glow-2) 45%,
+		#ffffff 54%,
+		var(--glow-1) 76%,
+		var(--glow-3) 100%
+	);
+	background-size: 280% auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation:
+		prismFlow 4s linear infinite,
+		charPulse 3.2s ease-in-out infinite;
+	animation-delay: 0s, calc(var(--i) * 0.08s);
+	transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.brand-char:hover {
+	transform: translateY(-14px) scale(1.22) skewX(-6deg);
+	filter: drop-shadow(0 0 22px #fff) drop-shadow(0 0 34px var(--glow-2));
+}
+
+@keyframes prismFlow {
+	0% {
+		background-position: 0% center;
+	}
+	100% {
+		background-position: 280% center;
 	}
 }
 
-.card {
-	padding: 2em;
+@keyframes charPulse {
+	0%,
+	100% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-6px);
+	}
 }
 
-.read-the-docs {
-	color: #888;
+/* Sharp Metallic Reflection */
+.brand-reflection {
+	font-size: clamp(3.1rem, 9.5vw, 7.2rem);
+	font-weight: 800;
+	line-height: 1;
+	transform: scaleY(-0.48);
+	opacity: 0.16;
+	filter: blur(2.5px);
+	pointer-events: none;
+	background: linear-gradient(to bottom, var(--glow-2), transparent 72%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	margin-top: -0.25em;
+}
+
+/* Razor Laser Bar */
+.laser-bar {
+	position: relative;
+	width: min(420px, 78vw);
+	height: 3px;
+	margin: 0.9rem auto 0;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		var(--glow-1),
+		var(--glow-2),
+		#ffffff,
+		var(--glow-2),
+		var(--glow-1),
+		transparent
+	);
+	background-size: 200% auto;
+	box-shadow: 0 0 22px color-mix(in oklch, var(--glow-2) 85%, transparent);
+	animation: prismFlow 2.6s linear infinite;
+}
+
+.laser-bolt {
+	position: absolute;
+	top: 50%;
+	width: 38px;
+	height: 5px;
+	border-radius: 2px;
+	background: #ffffff;
+	transform: translate(-50%, -50%);
+	box-shadow:
+		0 0 14px #fff,
+		0 0 30px var(--glow-2);
+	animation: boltSweep 2s ease-in-out infinite alternate;
+}
+
+@keyframes boltSweep {
+	0% {
+		left: 8%;
+	}
+	100% {
+		left: 92%;
+	}
+}
+
+/* Click Burst & Shockwave */
+.sparkle-layer {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1080;
+	overflow: hidden;
+}
+
+.sparkle-particle {
+	position: absolute;
+	font-size: 1.65rem;
+	filter: drop-shadow(0 0 12px currentColor);
+	animation: shardBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shardBurst {
+	0% {
+		opacity: 1;
+		transform: translate(0, 0) scale(0.4) rotate(0deg);
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot));
+	}
+}
+
+.click-ripple {
+	position: fixed;
+	width: 24px;
+	height: 24px;
+	margin-left: -12px;
+	margin-top: -12px;
+	border-radius: 50%;
+	border: 2.5px solid var(--glow-2);
+	box-shadow: 0 0 20px var(--glow-2);
+	pointer-events: none;
+	z-index: 1070;
+	animation: rippleExpand 0.7s ease-out forwards;
+}
+
+.click-ripple-outer {
+	border-color: var(--glow-3);
+	box-shadow: 0 0 22px var(--glow-3);
+	animation: rippleExpandOuter 0.9s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+	0% {
+		opacity: 0.95;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(13);
+	}
+}
+
+@keyframes rippleExpandOuter {
+	0% {
+		opacity: 0.75;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(20);
+	}
 }
